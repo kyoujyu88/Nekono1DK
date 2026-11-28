@@ -331,8 +331,9 @@
   }
 
   // ---------------- state & time of day ----------------
+  const SAVE_VERSION = 2
   const newState = () => ({
-    v: 1, fish: 50,
+    v: SAVE_VERSION, fish: 50,
     owned: ['box'],
     slots: Array.from({ length: SLOTS.length }, (_, i) => (i === 2 ? 'box' : null)),
     food: { type: 'kibble', until: 0 },
@@ -357,16 +358,31 @@
   // 時間帯切り替え時のなめらかなクロスフェード管理
   let curPeriod = 'day', prevPeriod = 'day', periodBlend = 1
 
+  function migrateSave(saved) {
+    if (!saved || typeof saved !== 'object') return null
+    const data = Object.assign({}, saved)
+    // v1 -> v2: 床スロット拡張（6 -> 11箇所）および timeMode 追加
+    if (data.v === 1) {
+      const baseSlots = Array.isArray(data.slots) ? data.slots.slice() : [null, null, 'box', null, null, null]
+      while (baseSlots.length < SLOTS.length) baseSlots.push(null)
+      data.slots = baseSlots
+      if (!data.timeMode) data.timeMode = 'auto'
+      data.v = 2
+    }
+    if (data.v !== SAVE_VERSION) return null
+    const merged = Object.assign(newState(), data)
+    if (!Array.isArray(merged.slots)) merged.slots = newState().slots
+    while (merged.slots.length < SLOTS.length) merged.slots.push(null)
+    if (!merged.timeMode) merged.timeMode = 'auto'
+    if (!FOOD_TYPES[merged.food && merged.food.type]) merged.food = { type: 'kibble', until: 0 }
+    return merged
+  }
+
   async function load() {
     try {
       const saved = await palcade.gameservice.save.get('room')
-      if (saved && saved.v === 1) {
-        S = Object.assign(newState(), saved)
-        if (!Array.isArray(S.slots)) S.slots = newState().slots
-        while (S.slots.length < SLOTS.length) S.slots.push(null)
-        if (!S.timeMode) S.timeMode = 'auto'
-        if (!FOOD_TYPES[S.food && S.food.type]) S.food = { type: 'kibble', until: 0 }
-      }
+      const migrated = migrateSave(saved)
+      if (migrated) S = migrated
     } catch (e) { console.warn('save.get failed', e) }
     curPeriod = prevPeriod = getPeriodAt()
     periodBlend = 1
@@ -743,7 +759,7 @@
       periodBlend = 0
     }
     const curName = text.t('t_' + p)
-    $('timeIcon').textContent = S.timeMode === 'auto' ? TIME_ICONS[p] : TIME_ICONS[p]
+    $('timeIcon').textContent = TIME_ICONS[p]
     $('timeLabel').textContent = S.timeMode === 'auto' ? text.t('timeBtnAuto', { cur: curName }) : curName
   }
 
