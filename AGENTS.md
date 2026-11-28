@@ -4,12 +4,12 @@ Cozy single-player idle game: place furniture in a top-down pixel-art room, fill
 
 ## Files
 - `index.html`, `style.css`, `main.js` — plain Canvas 2D (logical 512x341 = room.png), DOM HUD.
-- `assets/room.png` empty room background; `assets/sprites/` furniture (`f_*`), cats (`cat_<id>_{sit,sleep,walk,icon}`), bowls, icons.
+- `assets/room.png` (+ `room_morning.png`, `room_evening.png`, `room_night.png`) room backgrounds by time of day; `assets/sprites/` 15 furniture (`f_*`), 14 cats (`cat_<id>_{sit,sleep,walk,icon}`), 4 bowls (`empty`, `kibble`, `tuna`, `sashimi`), icons.
 - `assets/key-art.png` — the picked key art (title background, reference for every new image). `thumbnail.png` lobby.
 - `audio/` bgm + SFX (meow1/2, purr, coin, place, click, food, jingle).
-- Save: `palcade.gameservice.save` key `room` (v:1). Score = total cat visits.
-- Data tables at the top of main.js: SLOTS (floor spots), FURN (cost, cat spots, favourite cats), CATS.
-- `window.__neko` is a small debug hook (step / fish / away) for preview tests.
+- Save: `palcade.gameservice.save` key `room` (v:2, auto-migrates from v:1: 6 -> 11 floor slots + `timeMode`). Score = total cat visits.
+- Data tables at the top of main.js: SLOTS (11 floor spots + `HUMAN_BED` bonus spot), FURN (15 items), CATS (14 cats with autonomous behaviours & time preferences).
+- `window.__neko` is a small debug hook (step / fish / away / time) for preview tests.
 
 ## Art direction
 - Style line: 16-bit retro SNES-era pixel art, top-down 3/4 view, bright vivid palette, strong dark outlines, warm sunny afternoon.
