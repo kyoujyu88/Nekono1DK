@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ねこの1DK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script src="https://cdn.palcade.ai/sdk/v2.5/palcade.js"></script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="view"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="fishBox" class="panel"><img src="assets/sprites/icon_fish.png" alt=""><span id="fishCount">0</span></div>
+    <div id="foodBox" class="panel"><span id="foodLabel"></span><div class="gauge"><div id="foodGauge"></div></div></div>
+    <div id="topRight">
+      <button id="bookBtn" class="iconBtn panel"><img src="assets/sprites/cat_tora_icon.png" alt=""><span id="bookLabel"></span></button>
+      <button id="muteBtn" class="iconBtn panel"><span id="muteLabel"></span></button>
+      <select id="langSel2" class="panel langSel"><option value="ja">日本語</option><option value="en">English</option></select>
+    </div>
+    <div id="hint" class="panel"></div>
+    <div id="bar" class="panel">
+      <div id="barTitle"></div>
+      <div id="shop"></div>
+    </div>
+  </div>
+
+  <!-- popups -->
+  <div id="popup" class="panel hidden"></div>
+  <div id="toast" class="hidden"></div>
+
+  <div id="modal" class="hidden"><div class="modalInner panel" id="modalInner"></div></div>
+
+  <!-- Title -->
+  <div id="title">
+    <div class="titleShade"></div>
+    <div class="titleBox">
+      <div id="logo"></div>
+      <div id="subtitle"></div>
+      <div id="loading"><div id="loadBar"></div></div>
+      <button id="startBtn" class="bigBtn" disabled></button>
+      <div id="controls"></div>
+      <select id="langSel" class="panel langSel"><option value="ja">日本語</option><option value="en">English</option></select>
+    </div>
+  </div>
+</div>
+<script src="./main.js"></script>
+</body>
+</html>
